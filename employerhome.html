@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a job position - Justjob</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            width: 82px;
+
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4D5257;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4D5257;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-primary {
+            background: #4773CB;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+            background: white;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: black;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .form-container {
+            max-width: 800px;
+            background: white;
+        }
+
+        .form-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: black;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: #5B5E60;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: black;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #f9fafb;
+            color: #4D5257;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4773CB;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .large-textarea {
+            min-height: 200px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #E6F6FF;
+            padding: 50px 0;
+            text-align: center;
+            width: 80%;
+            display:flex;
+            margin:auto;
+            border-radius: 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .cta-btn {
+            padding: 12px 32px;
+            background: #4773CB;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Newsletter */
+    .newsletter {
+        background: #4D5257;
+        padding: 40px 0;
+        margin-top:30px;
+        width: 100%;
+
+
+    }
+
+    .newsletter-content {
+       width: 80%;
+        margin: 0 auto;
+        text-align: center;
+        background: #4773CB;
+        padding: 40px;
+        border-radius: 12px;
+        display:flex;
+    }
+
+    .newsletter h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 8px;
+    }
+
+    .newsletter p {
+        color: #d1d5db;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        margin: 0 auto;
+        gap: 8px;
+        background: white;
+        padding: 4px;
+        border-radius: 40px;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        background: transparent;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+        color: #9ca3af;
+    }
+
+    .newsletter-form button {
+        padding: 12px 24px;
+        background: #4773CB;
+        color: white;
+        border: none;
+        border-radius: 36px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .newsletter-form button:hover {
+        background: #5b56f0;
+    }
+            
+
+        /* Footer */
+        .footer {
+            background: #4D5257;
+            color: #9ca3af;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4D5257;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .form-container {
+                padding: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .newsletter-form-container {
+                margin: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#"><img class="logo" src="logo.png"></a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="jobseekerhome.html">Job seekers</a></li>
+                    <li><a href="employerhome.html">Employers</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="loginsign.html" class="btn btn-outline">Log in</a>
+                    <a href="loginsign.html" class="btn btn-primary">Sign up</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Post a job position</h1>
+            
+            <div class="form-container">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h2 class="section-title">Basic Information</h2>
+                    <p class="section-subtitle">Add title, company name and your job title</p>
+                    
+                    <div class="form-group">
+                        <label for="job-title">Job title</label>
+                        <input type="text" id="job-title" placeholder="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-type">Job type</label>
+                        <select id="job-type">
+                            <option value="">Select job type</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="part-time">Part-time</option>
+                            <option value="contract">Contract</option>
+                            <option value="freelance">Freelance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience-level">Experience level</label>
+                        <select id="experience-level">
+                            <option value="">Select experience level</option>
+                            <option value="entry">Entry level</option>
+                            <option value="mid">Mid level</option>
+                            <option value="senior">Senior level</option>
+                            <option value="executive">Executive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Compensations -->
+                <div class="form-section">
+                    <h2 class="section-title">Compensations</h2>
+                    
+                    <div class="form-group">
+                        <label for="salary-range">Salary Range</label>
+                        <select id="salary-range">
+                            <option value="">Select salary range</option>
+                            <option value="50k-100k">₦50,000 - ₦100,000</option>
+                            <option value="100k-200k">₦100,000 - ₦200,000</option>
+                            <option value="200k-300k">₦200,000 - ₦300,000</option>
+                            <option value="300k+">₦300,000+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Job Details -->
+                <div class="form-section">
+                    <h2 class="section-title">Job details</h2>
+                    <p class="section-subtitle">Add description, requirements and benefits</p>
+                    
+                    <div class="form-group">
+                        <label for="job-description">Job description</label>
+                        <textarea id="job-description" class="large-textarea" placeholder=""></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="requirements">Requirements</label>
+                        <textarea id="requirements" class="large-textarea" placeholder=""></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to hire faster and smarter?</h2>
+            <button class="cta-btn" onclick="postJob()"><a style="color:white; text-decoration:none;" href="loginsign.html">Create free profile</a></button>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+     
+<!-- Newsletter HTML -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h3>Subscribe Newsletter</h3>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Feature</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Feature</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Job seeker</a></li>
+                        <li><a href="#">Freelancer</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Pricing plans</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Pricing plans</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Terms & conditions | Privacy Policy</p>
+                <p>All rights reserved Jobtra Inc 2025</p>
+            </div>
+        </div>
+    </footer>
+
+
+   
+
+    <script>
+        function postJob() {
+            const jobTitle = document.getElementById('job-title').value;
+            const jobType = document.getElementById('job-type').value;
+            const location = document.getElementById('location').value;
+            const experienceLevel = document.getElementById('experience-level').value;
+            const salaryRange = document.getElementById('salary-range').value;
+            const jobDescription = document.getElementById('job-description').value;
+            const requirements = document.getElementById('requirements').value;
+
+            if (!jobTitle || !jobType || !location || !jobDescription) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            alert('Job posting functionality would be implemented here');
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Newsletter subscription for ${email} would be implemented here`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

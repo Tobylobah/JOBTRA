@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobtra - Authentication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 700px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #5B5E60;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .home-link:hover {
+            color: #4773CB;
+        }
+
+        .logo {
+            width: 82px;
+            display: block;
+            margin: auto;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 12px;
+            color: black;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        .auth-form {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .auth-form.sliding-out {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: black;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: #5B5E60;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: black;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f9fafb;
+            color: black;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:hover {
+            border-color: #d1d5db;
+            background: #fff;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4773CB;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(71, 115, 203, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .account-type-section {
+            margin-bottom: 30px;
+        }
+
+        .account-type-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: black;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .account-type-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .account-type-option {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        .account-type-option:hover {
+            border-color: #4773CB;
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(71, 115, 203, 0.15);
+        }
+
+        .account-type-option.selected {
+            border-color: #4773CB;
+            background: #f0f4ff;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(71, 115, 203, 0.2);
+        }
+
+        .account-type-option.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .account-type-icon img {
+            width: 18px;
+            height: 20px;
+        }
+
+        .account-type-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: black;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: #5B5E60;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: #4773CB;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.2s ease;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .forgot-password:hover {
+            color: #3d63b5;
+            text-decoration: underline;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 14px;
+            background: #4773CB;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-button:hover {
+            background: #3d63b5;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(71, 115, 203, 0.3);
+        }
+
+        .auth-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(71, 115, 203, 0.3);
+        }
+
+        .auth-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .auth-button.loading {
+            color: transparent;
+        }
+
+        .auth-button.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .switch-form {
+            text-align: center;
+            font-size: 14px;
+            color: #5B5E60;
+        }
+
+        .switch-form a {
+            color: #4773CB;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .switch-form a:hover {
+            color: #3d63b5;
+            text-decoration: underline;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: black;
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            font-size: 14px;
+            color: #5B5E60;
+        }
+
+        .user-info {
+            background: #f0f4ff;
+            border: 1px solid #e0e9ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #4773CB;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .user-email {
+            font-size: 14px;
+            color: #4D5257;
+            font-weight: 500;
+        }
+
+        .clear-user-btn {
+            background: none;
+            border: none;
+            color: #5B5E60;
+            font-size: 12px;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .clear-user-btn:hover {
+            color: #ef4444;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 20px;
+                padding: 30px 25px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .account-type-options {
+                flex-direction: column;
+            }
+
+            .home-link {
+                position: static;
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <a href="index.html" class="home-link">← Back to Home</a>
+        
+        <div class="logo">
+            <a href="#"><img class="logo" src="logo.png" alt="Jobtra Logo"></a>
+        </div>
+        <p class="tagline">Welcome back to our career journey</p>
+
+        <!-- Sign Up Form -->
+        <div id="signupForm" class="auth-form">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-subtitle">Get started by creating your account</p>
+
+            <form id="signupFormElement" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <div class="error-message" id="firstNameError">First name is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <div class="error-message" id="lastNameError">Last name is required</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="email" required>
+                    <div class="error-message" id="signupEmailError">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="password" required>
+                    <div class="error-message" id="signupPasswordError">Password must be at least 8 characters long</div>
+                </div>
+
+                <div class="account-type-section">
+                    <label class="account-type-label">Account Type</label>
+                    <div class="account-type-options" id="signupAccountTypes">
+                        <div class="account-type-option" data-type="jobseeker" onclick="selectAccountType(this, 'jobseeker', 'signup')">
+                            <div class="account-type-icon"><img src="Vector.png" alt="Job Seeker"></div>
+                            <div class="account-type-title">Job Seeker</div>
+                        </div>
+                        <div class="account-type-option" data-type="employer" onclick="selectAccountType(this, 'employer', 'signup')">
+                            <div class="account-type-icon"><img src="clarity_list-line.png" alt="Employer"></div>
+                            <div class="account-type-title">Employer</div>
+                        </div>
+                    </div>
+                    <div class="error-message" id="signupAccountTypeError">Please select an account type</div>
+                </div>
+
+                <button type="submit" class="auth-button" id="signupBtn">Create Account</button>
+            </form>
+
+            <div class="switch-form">
+                <a onclick="switchToLogin()">← Back to sign in</a>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form hidden">
+            <div class="welcome-message">
+                <h2 class="welcome-title">Welcome Back</h2>
+                <p class="welcome-subtitle">Sign in to your Jobtra to continue</p>
+            </div>
+
+            <div id="userInfo" class="user-info hidden">
+                <div class="user-avatar" id="userAvatar">J</div>
+                <div class="user-email" id="userEmail">john@example.com</div>
+                <button class="clear-user-btn" onclick="clearUserInfo()">Not you? Sign in with different account</button>
+            </div>
+
+            <form id="loginFormElement" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Enter your email</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                    <div class="error-message" id="loginEmailError">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Enter your password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                    <div class="error-message" id="loginPasswordError">Password is required</div>
+                </div>
+                
+                <a href="#" class="forgot-password">Forgot password?</a>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+
+                <div class="account-type-section">
+                    <label class="account-type-label">Account Type</label>
+                    <div class="account-type-options" id="loginAccountTypes">
+                        <div class="account-type-option" data-type="jobseeker" onclick="selectAccountType(this, 'jobseeker', 'login')">
+                            <div class="account-type-icon"><img src="Vector.png" alt="Job Seeker"></div>
+                            <div class="account-type-title">Job Seeker</div>
+                        </div>
+                        <div class="account-type-option" data-type="employer" onclick="selectAccountType(this, 'employer', 'login')">
+                            <div class="account-type-icon"><img src="clarity_list-line.png" alt="Employer"></div>
+                            <div class="account-type-title">Employer</div>
+                        </div>
+                    </div>
+                    <div class="error-message" id="loginAccountTypeError">Please select an account type</div>
+                </div>
+
+                <button type="submit" class="auth-button"><a style="color: white; text-decoration: none;" href="jobseekerprofile2.html"> Sign In to Jobseeker Profile</a></button>
+                 <button type="submit" class="auth-button"><a style="color: white; text-decoration: none;"  href="employerprofile.html"> Sign In to Employer Profile</a></button>
+
+            <div class="switch-form">
+                <a onclick="switchToSignup()">← Back to Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let signupAccountType = '';
+        let loginAccountType = '';
+        let currentForm = 'signup';
+
+        // Form validation
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+
+        function validateField(fieldId, errorId, validator, errorMessage) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(errorId);
+            
+            const isValid = validator(field.value.trim());
+            
+            if (!isValid) {
+                field.classList.add('error');
+                errorElement.textContent = errorMessage;
+                errorElement.classList.add('show');
+                return false;
+            } else {
+                field.classList.remove('error');
+                errorElement.classList.remove('show');
+                return true;
+            }
+        }
+
+        function selectAccountType(element, type, formContext) {
+            const formElement = formContext === 'signup' ? 
+                document.getElementById('signupForm') : 
+                document.getElementById('loginForm');
+            
+            const options = formElement.querySelectorAll('.account-type-option');
+            options.forEach(option => {
+                option.classList.remove('selected', 'error');
+            });
+            
+            element.classList.add('selected');
+            
+            if (formContext === 'signup') {
+                signupAccountType = type;
+                hideError('signupAccountTypeError');
+            } else {
+                loginAccountType = type;
+                hideError('loginAccountTypeError');
+            }
+        }
+
+        function showError(errorId, message) {
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+        }
+
+        function hideError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.classList.remove('show');
+            }
+        }
+
+        function showAccountTypeError(formContext) {
+            const errorId = formContext === 'signup' ? 'signupAccountTypeError' : 'loginAccountTypeError';
+            const optionsContainer = formContext === 'signup' ? 'signupAccountTypes' : 'loginAccountTypes';
+            
+            showError(errorId, 'Please select an account type');
+            document.getElementById(optionsContainer).querySelectorAll('.account-type-option')
+                .forEach(option => option.classList.add('error'));
+        }
+
+        // Form transitions
+        function switchToLogin() {
+            const signupForm = document.getElementById('signupForm');
+            const loginForm = document.getElementById('loginForm');
+            
+            signupForm.classList.add('sliding-out');
+            
+            setTimeout(() => {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                currentForm = 'login';
+                focusFirstInput('loginForm');
+                
+                setTimeout(() => {
+                    signupForm.classList.remove('sliding-out');
+                }, 400);
+            }, 200);
+        }
+
+        function switchToSignup() {
+            const signupForm = document.getElementById('signupForm');
+            const loginForm = document.getElementById('loginForm');
+            
+            loginForm.classList.add('sliding-out');
+            
+            setTimeout(() => {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                currentForm = 'signup';
+                focusFirstInput('signupForm');
+                
+                setTimeout(() => {
+                    loginForm.classList.remove('sliding-out');
+                }, 400);
+            }, 200);
+        }
+
+        function focusFirstInput(formId) {
+            const form = document.getElementById(formId);
+            const firstInput = form.querySelector('input:not([type="checkbox"])');
+            if (firstInput) firstInput.focus();
+        }
+
+        // Form submissions
+        document.getElementById('signupFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            
+            let isValid = true;
+            
+            isValid &= validateField('firstName', 'firstNameError', 
+                value => value.length > 0, 'First name is required');
+            
+            isValid &= validateField('lastName', 'lastNameError', 
+                value => value.length > 0, 'Last name is required');
+            
+            isValid &= validateField('signupEmail', 'signupEmailError', 
+                validateEmail, 'Please enter a valid email address');
+            
+            isValid &= validateField('signupPassword', 'signupPasswordError', 
+                validatePassword, 'Password must be at least 8 characters long');
+            
+            if (!signupAccountType) {
+                showAccountTypeError('signup');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            const submitBtn = document.getElementById('signupBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const userData = { firstName, lastName, email, accountType: signupAccountType };
+                localStorage.setItem('pendingUser', JSON.stringify(userData));
+                
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                
+                switchToLogin();
+                setTimeout(() => showUserInfo(firstName, email), 500);
+            }, 1500);
+        });
+
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            let isValid = true;
+            
+            isValid &= validateField('loginEmail', 'loginEmailError', 
+                validateEmail, 'Please enter a valid email address');
+            
+            isValid &= validateField('loginPassword', 'loginPasswordError', 
+                value => value.length > 0, 'Password is required');
+            
+            if (!loginAccountType) {
+                showAccountTypeError('login');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            const submitBtn = document.getElementById('loginBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const sessionData = {
+                    email,
+                    accountType: loginAccountType,
+                    rememberMe,
+                    loginTime: new Date().toISOString(),
+                    expiresAt: rememberMe ? 
+                        new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() : 
+                        new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString()
+                };
+                
+                localStorage.setItem('userSession', JSON.stringify(sessionData));
+                localStorage.setItem('currentUser', JSON.stringify({ email, accountType: loginAccountType }));
+                
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                
+                if (loginAccountType === 'jobseeker') {
+                    window.location.href = 'jobseekerdashboard.html';
+                } else {
+                    window.location.href = 'employer-dashboard.html';
+                }
+            }, 1500);
+        });
+
+        function showUserInfo(firstName, email) {
+            const userInfo = document.getElementById('userInfo');
+            const userAvatar = document.getElementById('userAvatar');
+            const userEmailElement = document.getElementById('userEmail');
+            const loginEmailInput = document.getElementById('loginEmail');
+            
+            userAvatar.textContent = firstName.charAt(0).toUpperCase();
+            userEmailElement.textContent = email;
+            loginEmailInput.value = email;
+            userInfo.classList.remove('hidden');
+        }
+
+        function clearUserInfo() {
+            const userInfo = document.getElementById('userInfo');
+            const loginEmailInput = document.getElementById('loginEmail');
+            
+            userInfo.classList.add('hidden');
+            loginEmailInput.value = '';
+            localStorage.removeItem('pendingUser');
+        }
+
+        // Initialize
+        window.addEventListener('load', function() {
+            const pendingUser = localStorage.getItem('pendingUser');
+            
+            if (pendingUser) {
+                const userData = JSON.parse(pendingUser);
+                switchToLogin();
+                setTimeout(() => showUserInfo(userData.firstName, userData.email), 400);
+            } else {
+                focusFirstInput('signupForm');
+            }
+        });
+
+        // Clear validation errors on input
+        document.addEventListener('input', function(e) {
+            if (e.target.tagName === 'INPUT') {
+                e.target.classList.remove('error');
+                const errorId = e.target.id + 'Error';
+                hideError(errorId);
+            }
+        });
+    </script>
+</body>
+</html>

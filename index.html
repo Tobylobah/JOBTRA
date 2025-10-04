@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobtra - Find Your Perfect Career</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @font-face {
+        font-family: poppins;
+        src: url(/fonts/POPPINS/Poppins-Regular.ttf);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: poppins, Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .header {
+        background: white;
+        padding: 4px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        height: 70px;
+      }
+
+      .logo {
+        border-radius: 5px;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+
+      .nav-menu a {
+        text-decoration: none;
+        color: #6b7280;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-menu a:hover {
+        color: #4773cb;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .btn-login {
+        color: #6b7280;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .btn-signup {
+        background: #4773cb;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background 0.3s;
+      }
+
+      .btn-signup:hover {
+        background: #4883cb;
+      }
+
+      .hero {
+        background-image: url(Jobtra/picture/bg1.svg);
+        background-size: cover;
+        background-position: center;
+        padding: 120px 20px 80px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+       }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .hero .highlight {
+        color: #4773cb;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+      .features {
+        padding: 80px 20px;
+        background: white;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .features h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 60px;
+        color: #1f2937;
+      }
+
+      .features h2 .highlight {
+        color: #4773cb;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+      }
+
+      .feature-item {
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        background: #4773cb;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .feature-item h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        color: #1f2937;
+      }
+
+      .feature-item p {
+        color: #6b7280;
+      }
+
+      /* How it works */
+      .how-it-works {
+        padding: 80px 20px;
+        background: #f9fafb;
+      }
+
+      .how-it-works h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 60px;
+        color: #1f2937;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .step-item {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-image {
+        width: 100%;
+        height: 200px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+      }
+  .dual-purpose {
+        padding: 5rem 5%;
+        background: white;
+      }
+
+      .dual-purpose h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 4rem;
+        color: #333;
+      }
+
+      .purpose-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto 4rem;
+        align-items: center;
+      }
+
+      .purpose-content {
+        padding: 2rem;
+      }
+
+      .purpose-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        color: #4a87ad;
+      }
+
+      .purpose-content p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: #666;
+      }
+
+      .purpose-image {
+        height: 300px;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .purpose-image::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: fit-content;
+        height: fit-content;
+        border-radius: 50%;
+      }
+
+      /* CTA Section */
+      .cta {
+        padding: 4rem 5%;
+        background: #4773cb;
+        text-align: center;
+        color: white;
+      }
+
+      .cta h3 {
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn-cta {
+        background: white;
+        color: #4a87ad;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }  
+      
+      
+        /* Newsletter */
+    .newsletter {
+        background: #4D5257;
+        padding: 40px 0;
+        margin-top:30px;
+        width: 100%;
+
+
+    }
+
+    .newsletter-content {
+       width: 80%;
+        margin: 0 auto;
+        text-align: center;
+        background: #4773CB;
+        padding: 40px;
+        border-radius: 12px;
+        display:flex;
+    }
+
+    .newsletter h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: white;
+        margin-bottom: 8px;
+    }
+
+    .newsletter p {
+        color: #d1d5db;
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        margin: 0 auto;
+        gap: 8px;
+        background: white;
+        padding: 4px;
+        border-radius: 40px;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        background: transparent;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+        color: #9ca3af;
+    }
+
+    .newsletter-form button {
+        padding: 12px 24px;
+        background: #4773CB;
+        color: white;
+        border: none;
+        border-radius: 36px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .newsletter-form button:hover {
+        background: #5b56f0;
+    }
+            
+
+        /* Footer */
+        .footer {
+            background: #4D5257;
+            color: #9ca3af;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column ul li a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4D5257;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+
+  
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .nav-menu {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-image {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .person-image {
+          width: 200px;
+          height: 200px;
+        }
+
+        .bridge-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .newsletter-form {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="nav-container">
+        <div class="logo"><img style="width:92px" src="logo.png" alt=""></div>
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobseekerhome.html">Job seekers</a></li>
+            <li><a href="employerhome.html">Employers</a></li>
+            <li><a href="pricing">Pricing</a></li>
+          </ul>
+        </nav>
+        <div class="nav-buttons">
+          <a href="loginsign.html" class="btn-login">Log in</a>
+          <a href="loginsign.html" class="btn-signup">Sign Up</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Find <span class="highlight">Your</span><br />Perfect Career</h1>
+        <p>
+          Discover opportunities that truly fit your skills and aspirations.
+          With our cutting-edge platform, connect with employers looking for
+          talent like yours.
+        </p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2>Why choose <span class="highlight">Jobtra</span>?</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-search"></i></div>
+            <h3>Smart Job Matches</h3>
+            <p>
+              Our AI-powered system matches you with opportunities that align
+              with your skills and career goals.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Verified Employers</h3>
+            <p>
+              All employers are thoroughly vetted to ensure legitimate
+              opportunities and safe work environments.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Precise Career Alerts</h3>
+            <p>
+              Get notified instantly when jobs matching your criteria are posted
+              by top companies.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fas fa-robot"></i></div>
+            <h3>AI-based Career Matching</h3>
+            <p>
+              Advanced algorithms analyze your profile to suggest the most
+              relevant career paths.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2>How it works on <span class="highlight">Jobtra</span></h2>
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-image">
+              <img src="/Jobtra/picture/pic1.png" class="fas fa-user-plus">
+            </div>
+            <h3>Create Profile</h3>
+            <p>Upload skills, CV</p>
+          </div>
+          <div class="step-item">
+            <div class="step-image">
+              <img src="Jobtra/picture/pic2.png" class="fas fa-magic">
+            </div>
+            <h3>Get Matched</h3>
+            <p>Our smart algorithm finds best jobs</p>
+          </div>
+          <div class="step-item">
+            <div class="step-image">
+              <img src="Jobtra/picture/pic3.png" class="fas fa-handshake"></i>
+            </div>
+            <h3>Apply & Get Hired</h3>
+            <p>Connect with employers directly</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="dual-purpose">
+      <h2>Bridging the gap between job employers and seekers</h2>
+
+      <div class="purpose-item">
+        <div class="purpose-content">
+          <h3>For Job Seekers</h3>
+          <p>
+            Discover opportunities that truly fit your skills and aspirations.
+            With just one profile, Jobtra gives you personalized job
+            recommendations, unbiased matches and future career insights.
+          </p>
+        </div>
+        <div class="purpose-image">
+          <img src="Jobtra/picture/sidepic2.png" alt="" />
+        </div>
+      </div>
+
+      <div class="purpose-item">
+        <div class="purpose-image">
+          <img src="Jobtra/picture/sidepic1.png" alt="" />
+        </div>
+        <div class="purpose-content">
+          <h3>For Employers</h3>
+          <p>
+            Find the right talent without the hassle. Jobtra connects you with
+            pre-matched candidates who align with your company's needs and
+            culture.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h3>Ready to transform careers and<br />companies?</h3>
+      <button class="btn-cta">Start your journey</button>
+    </section>
+    <footer class="footer">
+         
+    <section class="newsletter">
+        <div class="container">
+            <h3>Subscribe Newsletter</h3>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email here">
+                <button type="submit">Subscribe</button>
+            </div>
+        </div>
+    </section>
+  
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Feature</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Feature</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Job seeker</a></li>
+                        <li><a href="#">Freelancer</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Pricing plans</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Pricing plans</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Terms & conditions | Privacy Policy</p>
+                <p>All rights reserved Jobtra Inc 2025</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Newsletter form handling
+      document
+        .querySelector(".newsletter-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = this.querySelector('input[type="email"]').value;
+          if (email) {
+            alert("Thank you for subscribing!");
+            this.querySelector('input[type="email"]').value = "";
+          }
+        });
+
+      // Add scroll effect to header
+      window.addEventListener("scroll", function () {
+        const header = document.querySelector(".header");
+        if (window.scrollY > 100) {
+          header.style.background = "rgba(255, 255, 255, 0.95)";
+          header.style.backdropFilter = "blur(10px)";
+        } else {
+          header.style.background = "white";
+          header.style.backdropFilter = "none";
+        }
+      });
+
+      // Animate elements on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      }, observerOptions);
+
+      // Observe feature items and steps
+      document.querySelectorAll(".feature-item, .step-item").forEach((item) => {
+        item.style.opacity = "0";
+        item.style.transform = "translateY(30px)";
+        item.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        observer.observe(item);
+      });
+    </script>
+  </body>
+</html>
