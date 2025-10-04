@@ -1,0 +1,215 @@
+@font-face {
+  font-family: poppins;
+  src: url(/fonts/POPPINS/Poppins-Regular.ttf);
+}
+body {
+  font-size: 16px;
+  color: rgb(36, 12, 12);
+  background-color: fafafd;
+  font-family: poppins;
+}
+header {
+  padding: 10px;
+  margin: 38px;
+  align-content: center;
+  border: 2px #fafafa;
+}
+#logo {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+a {
+  color: black;
+  text-decoration: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+#top-links {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  align-content: center;
+  text-decoration: none;
+  color: rgb(36, 12, 12);
+}
+a:hover {
+  text-decoration: underline;
+}
+#button {
+  position: absolute;
+  right: 0px;
+  top: 12px;
+}
+button {
+  font-size: 16px;
+  height: fit-content;
+  width: fit-content;
+  cursor: pointer;
+  font-family: poppins;
+  align-self: center;
+}
+#login {
+  background-color: #fafafd;
+  color: #4a87ad;
+  border: none;
+  padding: 20px;
+  cursor: pointer;
+}
+#start {
+  background-color: #4a87ad;
+  color: #fafafa;
+  border: none;
+  align-self: center;
+  border-radius: 15px;
+  padding: 20px;
+  cursor: pointer;
+}
+#start:hover {
+  background-color: #4a77ad;
+}
+#one {
+  background-image: url(/picture/bg1.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+h1 {
+  font-size: 30px;
+  padding-top: 60px;
+  margin-left: 30px;
+}
+#tc {
+  font-size: 17px;
+  color: #fafafd;
+  margin-left: 30px;
+}
+#pc {
+  position: relative;
+  left: 9px;
+  top: 110px;
+}
+#two {
+  margin-top: 700px;
+  margin: 120px;
+}
+h2 {
+  text-align: center;
+}
+em {
+  color: #6780c7;
+  font-style: normal;
+}
+.icon {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-self: center;
+  column-gap: 70px;
+  align-content: center;
+}
+#three-one {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-self: center;
+  column-gap: 70px;
+  align-content: center;
+}
+#four-one {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-self: center;
+  column-gap: 50px;
+}
+span {
+  font-size: large;
+  text-align: justify;
+  align-content: center;
+}
+#white1 {
+  color: #fafafd;
+  font: bold;
+  font-size: x-large;
+  position: relative;
+  bottom: 410px;
+  left: 530px;
+}
+#white2 {
+  color: #fafafd;
+  font: bold;
+  font-size: x-large;
+  position: relative;
+  bottom: 410px;
+  left: 120px;
+}
+#five {
+  background-color: lightblue;
+  border-radius: 5px;
+  display: flex;
+  column-gap: 300px;
+  padding: 18px;
+  margin: 40px;
+  height: fit-content;
+  width: fit-content;
+  justify-self: center;
+}
+h3 {
+  font-size: x-large;
+  text-align: left;
+}
+#six {
+  background-color: #4a87ad;
+  border-radius: 5px;
+  width: fit-content;
+  height: fit-content;
+  margin-bottom: 40px;
+  padding: 18px;
+  display: flex;
+  column-gap: 64px;
+  justify-self: center;
+}
+#email {
+  padding: 18px;
+  border: none;
+  border-radius: 50px;
+  width: 400px;
+  height: 10px;
+  align-self: center;
+}
+button#subscribe {
+  color: fafafd;
+  background-color: #4a87ad;
+  padding: 10px;
+  border: none;
+  border-radius: 50px;
+  align-self: center;
+  height: fit-content;
+  position: relative;
+  left: 496px;
+  top: 0px;
+  font-size: 15px;
+}
+.fa-thin fa-arrow-up-right-from-square {
+  color: #fafafd;
+}
+footer {
+  background-color: darkgrey;
+  padding: 20px;
+  color: #fafafd;
+}
+#seven {
+  padding: auto;
+  margin: 18px;
+  color: #fafafd;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-self: center;
+  column-gap: 80px;
+  row-gap: 16px;
+}
+#seven-one {
+  display: #fafafd;
+}
+#bottom-link {
+  display: flex;
+  justify-self: center;
+  column-gap: 16px;
+}

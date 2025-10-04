@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - Jobtra Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #4D5257;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo-section {
+            padding: 24px 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4773CB;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-text {
+            font-size: 12px;
+            color: #5B5E60;
+            margin-top: 4px;
+        }
+
+        .profile-section {
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .profile-completion {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#4773CB 0deg 216deg, #e5e7eb 216deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-circle::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .progress-text {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4773CB;
+        }
+
+        .completion-label {
+            font-size: 12px;
+            color: #5B5E60;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #5B5E60;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            color: #4D5257;
+        }
+
+        .nav-item.active {
+            background: #f0f4ff;
+            color: #4773CB;
+            border-left-color: #4773CB;
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .logout-section {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            color: #5B5E60;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .logout-btn:hover {
+            color: #4D5257;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 32px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-message {
+            font-size: 18px;
+            font-weight: 500;
+            color: #4D5257;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #4773CB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4D5257;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #5B5E60;
+        }
+
+        .content {
+            padding: 32px;
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #4D5257;
+            margin-bottom: 24px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #5B5E60;
+            font-size: 16px;
+            z-index: 1;
+        }
+
+        .search-btn {
+            padding: 12px 24px;
+            background: #4773CB;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: #3d63b5;
+        }
+
+        /* Application Cards */
+        .applications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid transparent;
+        }
+
+        .application-card.under-review {
+            border-left-color: #f59e0b;
+        }
+
+        .application-card.interview-scheduled {
+            border-left-color: #10b981;
+        }
+
+        .application-card.applied {
+            border-left-color: #3b82f6;
+        }
+
+        .application-card.rejected {
+            border-left-color: #ef4444;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4D5257;
+            margin-bottom: 4px;
+        }
+
+        .company-name {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #5B5E60;
+            gap: 8px;
+        }
+
+        .company-icon {
+            width: 16px;
+            height: 16px;
+            background: #4773CB;
+            border-radius: 2px;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-badge.under-review {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-badge.interview-scheduled {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-badge.applied {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-badge.rejected {
+            background: #fecaca;
+            color: #dc2626;
+        }
+
+        .card-details {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #5B5E60;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            color: #5B5E60;
+        }
+
+        .action-btn:hover {
+            border-color: #4773CB;
+            color: #4773CB;
+        }
+
+        .action-btn.primary {
+            background: #4773CB;
+            color: white;
+            border-color: #4773CB;
+        }
+
+        .action-btn.primary:hover {
+            background: #3d63b5;
+        }
+
+        .action-btn.danger {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .action-btn.danger:hover {
+            background: #dc2626;
+        }
+
+        .action-btn.view-details {
+            background: #4773CB;
+            color: white;
+            border-color: #4773CB;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .action-btn.view-details:hover {
+            background: #3d63b5;
+            color: white;
+        }
+
+        .action-btn:disabled {
+            background: #f3f4f6;
+            color: #9ca3af;
+            border-color: #d1d5db;
+            cursor: not-allowed;
+        }
+
+        /* Statistics */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: #4773CB;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #5B5E60;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .card-details {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo">JOBTRA</div>
+                <div class="welcome-text">Welcome Home, Joy!</div>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-completion">
+                    <div class="progress-circle">
+                        <span class="progress-text">60%</span>
+                    </div>
+                </div>
+                <div class="completion-label">Completed profile</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="jobseekerdashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="findjobs.html" class="nav-item">
+                    <span class="nav-icon">🔍</span>
+                    Find jobs
+                </a>
+                <a href="applications.html" class="nav-item active">
+                    <span class="nav-icon">📄</span>
+                    My Applications
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Future Trends
+                </a>
+                <a href="careercoach.html" class="nav-item">
+                    <span class="nav-icon">🎯</span>
+                    Career coach™
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💳</span>
+                    Billings
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="logout-section">
+                <a href="#" class="logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    Log out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="welcome-message">Welcome Home, Joy!</h1>
+                <div class="user-profile">
+                    <div class="user-avatar">J</div>
+                    <div class="user-info">
+                        <h4>Profile</h4>
+                        <p>Product Designer</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="page-header">
+                    <h2 class="page-title">Application History</h2>
+                    <div class="search-container">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search applications..." style="padding-left: 40px;">
+                        <button class="search-btn" id="searchBtn">Search</button>
+                    </div>
+                </div>
+
+                <div class="applications-list" id="applicationsList">
+                    <!-- Applications will be populated by JavaScript -->
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalApplications">0</div>
+                        <div class="stat-label">Total Applications</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="underReviewCount">0</div>
+                        <div class="stat-label">Under Review</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="interviewCount">0</div>
+                        <div class="stat-label">Interviews</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="rejectedCount">0</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Shared Application Management System
+        class ApplicationManager {
+            constructor() {
+                this.applications = this.loadApplications();
+                this.filteredApplications = [...this.applications];
+                this.initializeData();
+            }
+
+            loadApplications() {
+                const stored = localStorage.getItem('jobApplications');
+                return stored ? JSON.parse(stored) : [
+                    {
+                        id: 1,
+                        jobTitle: 'Senior Front-end Developer',
+                        company: 'TechCorp',
+                        location: 'San Francisco, CA',
+                        salary: '$120k-160k',
+                        status: 'under-review',
+                        appliedDate: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+                        displayDate: '16/11/2024'
+                    },
+                    {
+                        id: 2,
+                        jobTitle: 'React Developer',
+                        company: 'StartupXYZ',
+                        location: 'Remote',
+                        salary: '$90k-120k',
+                        status: 'interview-scheduled',
+                        appliedDate: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
+                        displayDate: '10/11/2024'
+                    },
+                    {
+                        id: 3,
+                        jobTitle: 'Full Stack Engineer',
+                        company: 'Big Tech Inc.',
+                        location: 'Buffalo, NY',
+                        salary: '$130k-180k',
+                        status: 'applied',
+                        appliedDate: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
+                        displayDate: '01/11/2024'
+                    },
+                    {
+                        id: 4,
+                        jobTitle: 'UI/UX Developer',
+                        company: 'DesignStudio',
+                        location: 'Los Angeles, CA',
+                        salary: '$85k-115k',
+                        status: 'rejected',
+                        appliedDate: new Date(Date.now() - 17 * 24 * 60 * 60 * 1000).toISOString(),
+                        displayDate: '5/11/2024'
+                    }
+                ];
+            }
+
+            saveApplications() {
+                localStorage.setItem('jobApplications', JSON.stringify(this.applications));
+            }
+
+            cancelApplication(applicationId) {
+                const appIndex = this.applications.findIndex(app => app.id === applicationId);
+                if (appIndex > -1) {
+                    const app = this.applications[appIndex];
+                    if (app.status === 'applied' || app.status === 'under-review') {
+                        if (confirm(`Are you sure you want to cancel your application for ${app.jobTitle} at ${app.company}?`)) {
+                            this.applications.splice(appIndex, 1);
+                            this.saveApplications();
+                            this.updateUI();
+                            alert('Application cancelled successfully!');
+                            return true;
+                        }
+                    } else {
+                        alert('Cannot cancel application at this stage.');
+                        return false;
+                    }
+                }
+                return false;
+            }
+
+            searchApplications(query) {
+                if (!query.trim()) {
+                    this.filteredApplications = [...this.applications];
+                } else {
+                    const searchTerm = query.toLowerCase();
+                    this.filteredApplications = this.applications.filter(app =>
+                        app.jobTitle.toLowerCase().includes(searchTerm) ||
+                        app.company.toLowerCase().includes(searchTerm) ||
+                        app.location.toLowerCase().includes(searchTerm) ||
+                        app.status.toLowerCase().includes(searchTerm)
+                    );
+                }
+                this.renderApplications();
+            }
+
+            updateUI() {
+                this.filteredApplications = [...this.applications];
+                this.updateStats();
+                this.renderApplications();
+            }
+
+            updateStats() {
+                const totalApps = this.applications.length;
+                const underReview = this.applications.filter(app => app.status === 'under-review').length;
+                const interviews = this.applications.filter(app => app.status === 'interview-scheduled').length;
+                const rejected = this.applications.filter(app => app.status === 'rejected').length;
+
+                document.getElementById('totalApplications').textContent = totalApps;
+                document.getElementById('underReviewCount').textContent = underReview;
+                document.getElementById('interviewCount').textContent = interviews;
+                document.getElementById('rejectedCount').textContent = rejected;
+            }
+
+            getStatusDisplay(status) {
+                switch(status) {
+                    case 'applied': return 'APPLICATION SENT';
+                    case 'under-review': return 'UNDER REVIEW';
+                    case 'interview-scheduled': return 'INTERVIEW SCHEDULED';
+                    case 'rejected': return 'REJECTED';
+                    default: return status.toUpperCase();
+                }
+            }
+
+            canCancel(status) {
+                return status === 'applied' || status === 'under-review';
+            }
+
+            getJobId(app) {
+                // Convert job title and company to URL-friendly format
+                const title = app.jobTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                const company = app.company.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                return `${title}-${company}`;
+            }
+
+            renderApplications() {
+                const container = document.getElementById('applicationsList');
+                
+                if (this.filteredApplications.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📄</div>
+                            <h3>No applications found</h3>
+                            <p>Try adjusting your search or apply to some jobs!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = this.filteredApplications.map(app => `
+                    <div class="application-card ${app.status}">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="job-title">${app.jobTitle}</h3>
+                                <div class="company-name">
+                                    <div class="company-icon"></div>
+                                    ${app.company}
+                                </div>
+                            </div>
+                            <span class="status-badge ${app.status}">${this.getStatusDisplay(app.status)}</span>
+                        </div>
+                        <div class="card-details">
+                            <div class="detail-item">Applied: ${app.displayDate}</div>
+                            <div class="detail-item">📍 ${app.location}</div>
+                            ${app.salary ? `<div class="detail-item">💰 ${app.salary}</div>` : ''}
+                        </div>
+                        <div class="card-actions">
+                            <a href="job-details.html?job=${this.getJobId(app)}" class="action-btn view-details">👁️ View Details</a>
+                            ${app.status === 'interview-scheduled' ? 
+                                '<button class="action-btn primary" onclick="scheduleInterview(' + app.id + ')">📅 Schedule</button>' : ''}
+                            ${this.canCancel(app.status) ? 
+                                '<button class="action-btn danger" onclick="appManager.cancelApplication(' + app.id + ')">❌ Cancel</button>' : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            initializeData() {
+                this.updateUI();
+            }
+        }
+
+        // Initialize the application manager
+        const appManager = new ApplicationManager();
+
+        // View details function
+        function viewDetails(applicationId) {
+            const app = appManager.applications.find(a => a.id === applicationId);
+            if (app) {
+                alert(`Viewing details for: ${app.jobTitle} at ${app.company}\nStatus: ${appManager.getStatusDisplay(app.status)}\nLocation: ${app.location}\nApplied: ${app.displayDate}`);
+                // In a real app, this would open a detailed view
+            }
+        }
+
+        // Schedule interview function
+        function scheduleInterview(applicationId) {
+            const app = appManager.applications.find(a => a.id === applicationId);
+            if (app) {
+                alert(`Opening interview scheduler for: ${app.jobTitle} at ${app.company}`);
+                // In a real app, this would open a scheduling interface
+            }
+        }
+
+        // Search functionality
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value;
+            appManager.searchApplications(searchTerm);
+        });
+
+        // Search on enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                appManager.searchApplications(this.value);
+            }
+        });
+
+        // Real-time search
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            appManager.searchApplications(this.value);
+        });
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.classList.contains('active')) {
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Allow normal navigation for linked pages
+                const href = this.getAttribute('href');
+                if (href && href !== '#') {
+                    return true; // Let browser handle navigation
+                }
+            });
+        });
+
+        // Logout functionality
+        document.querySelector('.logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to log out?')) {
+                alert('Logging out...');
+            }
+        });
+
+        // Listen for storage changes to sync data across tabs
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'jobApplications') {
+                appManager.applications = appManager.loadApplications();
+                appManager.updateUI();
+            }
+        });
+    </script>
+</body>
+</html>

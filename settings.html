@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Settings | Jobtra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #4D5257;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo-section {
+            padding: 24px 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #4773CB;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-text {
+            font-size: 12px;
+            color: #5B5E60;
+            margin-top: 4px;
+        }
+
+        .profile-section {
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .profile-completion {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#4773CB 0deg 180deg, #e5e7eb 180deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-circle::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .progress-text {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4773CB;
+        }
+
+        .completion-label {
+            font-size: 12px;
+            color: #5B5E60;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #5B5E60;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #f8f9fa;
+            color: #4D5257;
+        }
+
+        .nav-item.active {
+            background: #f0f4ff;
+            color: #4773CB;
+            border-left-color: #4773CB;
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .logout-section {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            color: #5B5E60;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .logout-btn:hover {
+            color: #4D5257;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 32px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-message {
+            font-size: 18px;
+            font-weight: 500;
+            color: #4D5257;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #4773CB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4D5257;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #5B5E60;
+        }
+
+        .content {
+            padding: 32px;
+            flex: 1;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-icon {
+            margin-right: 12px;
+            font-size: 18px;
+            color: #4773CB;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4D5257;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4D5257;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f9fafb;
+            color: #4D5257;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4773CB;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(71, 115, 203, 0.1);
+        }
+
+        .update-btn {
+            background: #4773CB;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .update-btn:hover {
+            background: #3d63b5;
+            transform: translateY(-1px);
+        }
+
+        /* Notification Items */
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4D5257;
+            margin-bottom: 4px;
+        }
+
+        .notification-info p {
+            font-size: 12px;
+            color: #5B5E60;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 24px;
+            background: #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: #4773CB;
+        }
+
+        .toggle-switch::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active::before {
+            transform: translateX(24px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo">JOBTRA</div>
+                <div class="welcome-text">Welcome Home, Joy!</div>
+            </div>
+
+            <div class="profile-section">
+                <div class="profile-completion">
+                    <div class="progress-circle">
+                        <span class="progress-text">50%</span>
+                    </div>
+                </div>
+                <div class="completion-label">Completed profile</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="jobseekerdashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="findjobs.html" class="nav-item">
+                    <span class="nav-icon">🔍</span>
+                    Find jobs
+                </a>
+                <a href="applications.html" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    My Applications
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    Future Trends
+                </a>
+                <a href="careercoach.html" class="nav-item">
+                    <span class="nav-icon">🎯</span>
+                    Career coach™
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💳</span>
+                    Billings
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="logout-section">
+                <a href="#" class="logout-btn">
+                    <span class="nav-icon">🚪</span>
+                    Log out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="welcome-message">Welcome Home, Joy!</h1>
+                <div class="user-profile">
+                    <div class="user-avatar">J</div>
+                    <div class="user-info">
+                        <h4>Profile</h4>
+                        <p>Product Designer</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Account Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <span class="section-icon">⚙️</span>
+                        <h2 class="section-title">Settings</h2>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-icon">👤</span>
+                        <h3 class="section-title">Account settings</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="joy@gmail.com" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone number</label>
+                            <input type="tel" id="phone" value="+234 444 555 5544">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-password">Current password</label>
+                        <input type="password" id="current-password" placeholder="Enter current password">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-password">New password</label>
+                        <input type="password" id="new-password" placeholder="Enter new password">
+                    </div>
+
+                    <button class="update-btn" onclick="updateAccount()">Update Account</button>
+                </div>
+
+                <!-- Notifications -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <span class="section-icon">🔔</span>
+                        <h2 class="section-title">Notification</h2>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>New job matches</h4>
+                            <p>Get notified when new jobs matched your profile</p>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleNotification(this)"></div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>Application updates</h4>
+                            <p>Updates on your job application status</p>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleNotification(this)"></div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>Direct messages</h4>
+                            <p>Messages from recruiters and employers</p>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleNotification(this)"></div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>Push notifications</h4>
+                            <p>Real-time notifications on your device</p>
+                        </div>
+                        <div class="toggle-switch" onclick="toggleNotification(this)"></div>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h4>Weekly digest</h4>
+                            <p>Weekly summary of platform activity</p>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleNotification(this)"></div>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <span class="section-icon">🎛️</span>
+                        <h2 class="section-title">Preferences</h2>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language">
+                                <option value="en">English</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="timezone">Time zone</label>
+                            <select id="timezone">
+                                <option value="WAT">West Africa Time (WAT)</option>
+                                <option value="GMT">Greenwich Mean Time (GMT)</option>
+                                <option value="EST">Eastern Standard Time (EST)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleNotification(element) {
+            element.classList.toggle('active');
+        }
+
+        function updateAccount() {
+            const phone = document.getElementById('phone').value;
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+
+            if (!currentPassword) {
+                alert('Please enter your current password to make changes');
+                return;
+            }
+
+            // Simulate account update
+            alert('Account updated successfully!');
+            
+            // Clear password fields
+            document.getElementById('current-password').value = '';
+            document.getElementById('new-password').value = '';
+        }
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.classList.contains('active')) {
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Remove active class from all items
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // In a real app, this would navigate to different pages
+                const page = this.textContent.trim();
+                if (page !== 'Settings') {
+                    alert(`Navigating to ${page}...`);
+                }
+            });
+        });
+
+        // Logout functionality
+        document.querySelector('.logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to log out?')) {
+                alert('Logging out...');
+                // In a real app, this would redirect to login page
+            }
+        });
+
+        // Mobile menu toggle (for future mobile implementation)
+        function toggleMobileMenu() {
+            document.querySelector('.sidebar').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

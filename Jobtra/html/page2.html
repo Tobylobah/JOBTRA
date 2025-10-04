@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <h2>JOBTRA</h2>
+      <div class="progress">60% <br />Completed profile</div>
+      <nav>
+        <ul>
+          <li>Dashboard</li>
+          <li>Find Jobs</li>
+          <li>My Applications</li>
+          <li>Future Trends</li>
+          <li>Career Coach</li>
+          <li>Billings</li>
+          <li>Settings</li>
+          <li>Log out</li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header>
+        <div class="career-coach">
+            <label for="Coach-input">Career</label>
+            <input type="text" id="coach-input" placeholder="Ask anything"/>
+        </div>
+
+        </div>
+        <div>Welcome Home.</div>
+
+        <div class="profile">Prodouct Designer</div>
+      </header>
+      <section class="stats">
+        <div>Application Sent <br /><strong>12</strong></div>
+        <div>
+          Saved Jobs <br />
+          <strong>6</strong>
+        </div>
+        <div>Interveiw Invites <br /><strong>4</strong></div>
+      </section>
+      <section class="content">
+        <div class="recommended-jobs"></div>
+        <h3>Recommended Jobs</h3>
+        <div class="job-card">
+          <div>
+            <h4>Fronted Developer</h4>
+            <p>TechCorp Inc.</p>
+            <button>Apply Now</button>
+          </div>
+          <div>
+            <h4>Fronted Developer</h4>
+            <p>TechCorp Inc.</p>
+            <button>Apply Now</button>
+          </div>
+          <div>
+            <h4>Fronted Developer</h4>
+            <p>TechCorp Inc.</p>
+            <button>Apply Now</button>
+          </div>
+        </div>
+        <div class="recent-applications">
+          <h3>Recent Applications</h3>
+          <div>
+            <h3>Senior developer</h3>
+            <p>Tech solutions</p>
+            <p>2 days ago</p>
+            <span>Under reveiw</span>
+          </div>
+          <div>
+            <h3>Senior developer</h3>
+            <p>Tech solutions</p>
+            <p>2 days ago</p>
+            <span>Under reveiw</span>
+          </div>
+          <div>
+            <h3>Senior developer</h3>
+            <p>Tech solutions</p>
+            <p>2 days ago</p>
+            <span>Under reveiw</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <style>
+      @font-face {
+        font-family: poppins;
+        src: url(/fonts/POPPINS/Poppins-Regular.ttf);
+      }
+      body {
+        margin: 0px;
+        font-family: poppins;
+        display: flex;
+        background: #fafafd;
+      }
+      .sidebar {
+        width: 220px;
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 2px 0 10px rdba(0, 0, 0, 0.05);
+      }
+      .sidebar h2 {
+        color: #0052cc;
+      }
+      .sidebar .progress {
+        margin: 20px 0px;
+        font-size: 14px;
+      }
+      .sidebar nav ul {
+        list-style: none;
+      }
+      .sidebar nav ul li {
+        padding: 10px 0px;
+        cursor: pointer;
+      }
+      .main-content {
+        flex: 1;
+        padding: 20px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .career-coach {
+        margin: 20px 0px;
+      }
+      .career-coach label{
+        display: block;
+        margin-bottom: 5px;
+        font-weight:bold;
+      }
+      .career-coach input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      .stats {
+        display: flex;
+        gap: 20px;
+        margin: 20px 0px;
+      }
+      .stats div {
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        width: 150px;
+        text-align: center;
+        box-shadow: 0.2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .content {
+        display: flex;
+        gap: 30px;
+      }
+      .recommended-jobs,
+      .recent-applications {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        flex: 1;
+        box-shadow: 0.2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .job-card {
+        margin-bottom: 15px;
+      }
+      .job-card h4 {
+        margin: 0px 0px 5px;
+      }
+      .job-card button {
+        padding: 5px 10px;
+        background-color: #0052cc;
+        color: #fafafa;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </body>
+</html>

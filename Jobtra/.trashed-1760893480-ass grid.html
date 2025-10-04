@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3x3 Product Grid</title>
+  <style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: red;
+      color: white;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <div class="grid">
+    <div class="card">
+      <span class="badge">New</span>
+      <img src="/picture/chi.jfif" alt="Product"/>
+      <h3>Product 1</h3>
+      <p>$10.00</p>
+    </div>
+        <div class="card">
+          <span class="badge">New</span>
+         <img src="/picture/chi1.jfif" alt="Product">
+          <h3>Product 1</h3>
+          <p>$10.00</p>
+        </div>
+    <div class="card">
+      <span class="badge">New</span>
+      <img src="/picture/chi8.jfif" alt="Product" />
+      <h3>Product 1</h3>
+      <p>$10.00</p>
+    </div> 
+      <div class="card">
+          <span class="badge">New</span>
+          <img src="/picture/chi2.jfif" alt="Product" />
+          <h3>Product 1</h3>
+          <p>$10.00</p>
+        </div>
+    <div class="card">
+      <span class="badge">New</span>
+      <img src="/picture/chi7.jfif" alt="Product" />
+      <h3>Product 1</h3>
+      <p>$10.00</p>
+    </div>
+        <div class="card">
+          <span class="badge">New</span>
+          <img src="/picture/chi3.jfif" alt="Product" />
+          <h3>Product 1</h3>
+          <p>$10.00</p>
+        </div>
+    <div class="card">
+      <span class="badge">New</span>
+      <img src="/picture/chi5.jfif"  alt="Product" />
+      <h3>Product 1</h3>
+      <p>$10.00</p>
+    </div>
+        <div class="card">
+          <span class="badge">New</span>
+          <img src="/picture/chi4.jfif" alt="Product" />
+          <h3>Product 1</h3>
+          <p>$10.00</p>
+        </div>
+    <div class="card">
+      <span class="badge">New</span>
+      <img src="/picture/images.jfif" alt="Product" />
+      <h3>Product 1</h3>
+      <p>$10.00</p>
+    </div>
+  </div>
+
+</body>
+</html>
